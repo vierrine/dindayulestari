@@ -1,0 +1,139 @@
+import { useState, useMemo } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+
+export default function LoveForDinda() {
+  const [step, setStep] = useState(0);
+
+  // Generate a few floating hearts with varied timing & positions
+  const hearts = useMemo(
+    () =>
+      Array.from({ length: 14 }).map((_, i) => ({
+        id: i,
+        left: `${Math.random() * 100}%`,
+        size: Math.random() * 28 + 16, // 16 - 44 px
+        duration: Math.random() * 8 + 10, // 10 - 18s
+        delay: Math.random() * 6, // 0 - 6s
+        opacity: Math.random() * 0.4 + 0.35,
+      })),
+    []
+  );
+
+  const pageVariants = {
+    initial: { opacity: 0, y: 20 },
+    in: { opacity: 1, y: 0 },
+    out: { opacity: 0, y: -20 },
+  };
+
+  const pageTransition = { type: "spring", stiffness: 120, damping: 16 };
+
+  return (
+    <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-pink-100 via-rose-100 to-purple-100">
+      {/* Floating hearts background */}
+      <style>{`
+        @keyframes floatUp {
+          0% { transform: translateY(0) scale(1) rotate(0deg); }
+          100% { transform: translateY(-110vh) scale(1.2) rotate(12deg); }
+        }
+      `}</style>
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {hearts.map((h) => (
+          <div
+            key={h.id}
+            style={{
+              position: "absolute",
+              left: h.left,
+              bottom: "-10vh",
+              fontSize: h.size,
+              opacity: h.opacity,
+              animation: `floatUp ${h.duration}s linear ${h.delay}s infinite`,
+              filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.15))",
+            }}
+          >
+            💖
+          </div>
+        ))}
+      </div>
+
+      {/* Foreground content */}
+      <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
+        <div className="mx-auto w-full max-w-2xl">
+          <AnimatePresence mode="wait">
+            {step === 0 ? (
+              <motion.section
+                key="page-1"
+                variants={pageVariants}
+                initial="initial"
+                animate="in"
+                exit="out"
+                transition={pageTransition}
+                className="rounded-2xl border border-white/70 bg-white/60 p-8 shadow-xl backdrop-blur-xl"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-rose-700 drop-shadow-sm">
+                    Halo Dinda Ayu Lestari!
+                  </h1>
+                  <p className="mt-4 text-base sm:text-lg md:text-xl text-rose-900/80">
+                    Apa kabar sayang? Gimana hari ini?
+                  </p>
+
+                  <motion.button
+                    onClick={() => setStep(1)}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="mt-8 rounded-2xl px-6 py-3 text-base font-semibold shadow-lg ring-1 ring-rose-300/70 bg-gradient-to-r from-rose-500 to-pink-500 text-white"
+                  >
+                    Lanjut ➜
+                  </motion.button>
+                </div>
+              </motion.section>
+            ) : (
+              <motion.section
+                key="page-2"
+                variants={pageVariants}
+                initial="initial"
+                animate="in"
+                exit="out"
+                transition={pageTransition}
+                className="rounded-2xl border border-white/70 bg-white/60 p-8 shadow-xl backdrop-blur-xl"
+              >
+                <div className="space-y-6 text-center">
+                  <p className="text-xl sm:text-2xl md:text-3xl font-bold leading-snug text-rose-700">
+                    hai sayangkuu, semestakuu, duniakuuu, cintakuu. aku sayang banget tauk sama kamu tuh, cinta banget, banget banget banget 99999x
+                  </p>
+
+                  <p className="text-base sm:text-lg md:text-xl text-rose-900/90">
+                    sayang, kamu jangan pergi ya? aku gamau kehilangan kamu lagii, cukup sekali aja, udah kapok
+                  </p>
+
+                  <p className="text-base sm:text-lg md:text-xl text-rose-900/90">
+                    makasih ya sayang, selalu mau maafin aku, maaf belum bisa menuhin keinginan kamu, maaf belum bisa jadi pasangan yang baik, tapi aku tetep berusaha terus kok!! seriuss
+                  </p>
+
+                  <p className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide text-rose-700">
+                    TERIMAKASIH SAYANGG UNTUK SEMUANYAA I LOVE YOUUU
+                  </p>
+
+                  <div className="pt-2">
+                    <motion.button
+                      onClick={() => setStep(0)}
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="rounded-2xl px-5 py-2.5 text-sm font-semibold shadow-lg ring-1 ring-rose-300/70 bg-white text-rose-600 hover:bg-rose-50"
+                    >
+                      ⟵ Kembali ke awal
+                    </motion.button>
+                  </div>
+                </div>
+              </motion.section>
+            )}
+          </AnimatePresence>
+
+          {/* Footer note */}
+          <div className="mt-6 text-center text-xs text-rose-800/70">
+            Dibuat khusus dengan cinta 💘
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
